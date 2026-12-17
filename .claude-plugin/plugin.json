@@ -1,0 +1,13 @@
+{
+  "name": "mes-ressources",
+  "version": "1.0.0",
+  "description": "Never forget the skills and plugins you installed: on every new pitch, new project or return to an old one, Claude inventories your skills, plugins and cloned repos and recommends the ones that fit.",
+  "author": {
+    "name": "Fred Tenger",
+    "url": "https://github.com/fredbkk"
+  },
+  "homepage": "https://github.com/fredbkk/mes-ressources",
+  "repository": "https://github.com/fredbkk/mes-ressources",
+  "license": "MIT",
+  "keywords": ["skills", "plugins", "inventory", "recommendations", "productivity"]
+}

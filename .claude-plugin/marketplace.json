@@ -1,0 +1,16 @@
+{
+  "name": "mes-ressources",
+  "description": "mes-ressources — never forget the Claude Code skills and plugins you installed.",
+  "owner": {
+    "name": "Fred Tenger",
+    "url": "https://github.com/fredbkk"
+  },
+  "plugins": [
+    {
+      "name": "mes-ressources",
+      "source": "./",
+      "description": "Inventories your Claude Code skills, plugins and cloned repos and recommends the right ones for each project, automatically.",
+      "version": "1.0.0"
+    }
+  ]
+}
