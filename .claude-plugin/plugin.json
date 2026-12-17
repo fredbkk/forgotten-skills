@@ -1,6 +1,6 @@
 {
   "name": "forgotten-skills",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Never forget the skills and plugins you installed: on every new pitch, new project or return to an old one, Claude inventories your skills, plugins and cloned repos and recommends the ones that fit.",
   "author": {
     "name": "Fred Tenger",
