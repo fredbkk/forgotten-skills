@@ -12,8 +12,7 @@
 <p align="center">
   <a href="#-quick-start-3-minutes">Quick start</a> ·
   <a href="#-when-does-it-kick-in">When it runs</a> ·
-  <a href="#-something-not-working">Troubleshooting</a> ·
-  <a href="#-en-français">🇫🇷 En français</a>
+  <a href="#-something-not-working">Troubleshooting</a>
 </p>
 
 ---
@@ -118,7 +117,7 @@ To add other folders, create the file `~/.claude/forgotten-skills/config.json`:
 | File | What it is |
 |---|---|
 | `catalogue.md` | Your full inventory, readable — rebuilt automatically every 24 h |
-| `projets.json` | When each project was last analysed |
+| `projects.json` | When each project was last analysed |
 | History (end of `catalogue.md`) | What actually helped you, so recommendations get better over time |
 
 ---
@@ -167,55 +166,6 @@ Then restart Claude Code.
 </details>
 
 Still stuck? [Open an issue](https://github.com/fredbkk/forgotten-skills/issues) — describe what you typed and what you saw.
-
----
-
-## 🇫🇷 En français
-
-**Tu installes des skills et des plugins Claude Code… puis tu oublies de t'en servir ? forgotten-skills s'en souvient pour toi.**
-
-Au bon moment, sans que tu aies à y penser, Claude te dit lesquels de **tes propres** skills, plugins et repos clonés serviraient au projet en cours. Il en propose 5 au maximum, chacun avec une raison concrète. Il n'installe et ne lance jamais rien sans ton accord, et tout reste sur ton ordinateur.
-
-### Installation en 3 minutes
-
-> **Il te faut :** Claude Code, et `python3`, déjà présent sur macOS et la plupart des Linux. Pour vérifier, tape `python3 --version` dans un terminal : si un numéro de version s'affiche, c'est bon.
-
-1. **Ouvre Claude Code** : tape `claude` dans ton terminal.
-2. **Ajoute le plugin.** Copie-colle ces deux lignes, l'une après l'autre :
-   ```
-   /plugin marketplace add fredbkk/forgotten-skills
-   ```
-   ✅ Tu dois voir : *Successfully added marketplace: forgotten-skills*
-   ```
-   /plugin install forgotten-skills@forgotten-skills
-   ```
-   ✅ Tu dois voir : *Successfully installed plugin: forgotten-skills*
-3. **Redémarre Claude Code** : tape `/exit`, puis `claude`. **C'est fini.** 🎉
-4. **Essaie tout de suite**, au choix :
-   - va dans un de tes projets (`cd mon-projet`) et lance `claude` : Claude analyse le projet ;
-   - tape **`/forgotten-skills`** ;
-   - décris une nouvelle idée (*« Nouveau projet : un site pour une boulangerie avec commandes en ligne »*) : Claude analyse ton pitch **avant** de proposer un plan.
-
-### Quand est-ce que ça se déclenche ?
-
-| Situation | Ce que fait Claude |
-|---|---|
-| 💡 Tu **donnes le pitch d'un nouveau projet** | Il analyse le pitch avant de proposer un plan |
-| 📂 Tu ouvres un **dossier vide** | Il attend ton pitch, puis l'analyse |
-| 🆕 Tu ouvres un **projet jamais analysé** | Analyse complète au démarrage |
-| 🔁 Tu **reviens sur un vieux projet** (plus de 14 jours) | Nouvelle analyse, centrée sur ce qui a changé |
-| 📦 Tu as **installé ou cloné quelque chose de nouveau** | Il te le signale en une ou deux lignes si c'est utile ici |
-| 😴 Sinon | Il ne dit rien |
-
-### Ça ne marche pas ?
-
-- **Rien ne se passe** : as-tu bien redémarré Claude Code ? Tape `/plugin` pour vérifier que *forgotten-skills* est activé. Tu peux toujours le lancer à la main avec `/forgotten-skills`.
-- **« python3: command not found »** (Mac) : tape `xcode-select --install`, accepte, puis redémarre Claude Code.
-- **Tes repos clonés ne sont pas trouvés** : ajoute leurs dossiers dans `~/.claude/forgotten-skills/config.json`, par exemple `{ "clone_roots": ["~/MesRepos"] }`.
-- **Mettre à jour** : `claude plugin marketplace update forgotten-skills`, puis `claude plugin update forgotten-skills@forgotten-skills`.
-- **Désinstaller** : `claude plugin uninstall forgotten-skills@forgotten-skills`.
-
-Une question, un bug ? [Ouvre une issue](https://github.com/fredbkk/forgotten-skills/issues), en français ou en anglais.
 
 ---
 

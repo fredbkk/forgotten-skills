@@ -34,7 +34,7 @@ Read the Active, Installed disabled, Project-local and Cloned sections in full. 
 ## Step 2 — Project profile
 
 - **PITCH**: extract product type, key features, likely stack, target users, hosting, monetisation.
-- **ANALYSIS / RETURN**: read `README.md`, `PLAN.md`, `CLAUDE.md`, stack files (`package.json`, `requirements.txt`, `pyproject.toml`, `Dockerfile`, `.github/workflows/`), `git log --oneline -20`, `git status`. In RETURN mode focus on what changed since the date stored in `~/.claude/forgotten-skills/projets.json`.
+- **ANALYSIS / RETURN**: read `README.md`, `PLAN.md`, `CLAUDE.md`, stack files (`package.json`, `requirements.txt`, `pyproject.toml`, `Dockerfile`, `.github/workflows/`), `git log --oneline -20`, `git status`. In RETURN mode focus on what changed since the date stored in `~/.claude/forgotten-skills/projects.json`.
 
 Summarise in ≤ 5 lines: type, stack, phase, current task, visible gaps (no tests, no docs, secrets in clear, no CI, manual deploys…).
 

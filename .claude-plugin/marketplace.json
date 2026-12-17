@@ -10,7 +10,7 @@
       "name": "forgotten-skills",
       "source": "./",
       "description": "Inventories your Claude Code skills, plugins and cloned repos and recommends the right ones for each project, automatically.",
-      "version": "1.0.1"
+      "version": "1.0.2"
     }
   ]
 }

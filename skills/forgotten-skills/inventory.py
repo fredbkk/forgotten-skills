@@ -20,7 +20,10 @@ if OLD_DIR.is_dir() and not OUT_DIR.exists():
     OLD_DIR.rename(OUT_DIR)
 CATALOGUE = OUT_DIR / "catalogue.md"
 INDEX = OUT_DIR / "index.json"
-PROJETS = OUT_DIR / "projets.json"
+PROJECTS = OUT_DIR / "projects.json"
+LEGACY_PROJECTS = OUT_DIR / "projets.json"  # file name of the first version
+if LEGACY_PROJECTS.exists() and not PROJECTS.exists():
+    LEGACY_PROJECTS.rename(PROJECTS)
 CONFIG = OUT_DIR / "config.json"
 DEFAULT_ROOTS = ["Claude", "GitHub", "Developer", "Projects", "Code", "code", "src", "repos",
                  "Documents", "Downloads", "Desktop"]
@@ -112,24 +115,24 @@ def build():
         pdir = Path(entries[0].get("installPath", ""))
         pj = load_json(pdir / ".claude-plugin" / "plugin.json", {})
         skills, cmds = plugin_skills(pdir) if pdir.exists() else ([], [])
-        rows.append(dict(id=f"plugin:{key}", nom=key, type="plugin",
-                         statut="Active" if key in enabled else "Installed, disabled",
+        rows.append(dict(id=f"plugin:{key}", name=key, type="plugin",
+                         status="Active" if key in enabled else "Installed, disabled",
                          source=key.split("@")[-1], desc=pj.get("description", ""),
-                         contenu=", ".join(skills + [f"/{c}" for c in cmds]),
+                         contents=", ".join(skills + [f"/{c}" for c in cmds]),
                          install="" if key in enabled else f"/plugin enable {key}"))
 
     # 2. Personal skills + skills synced from claude.ai
     for p, fns in walk(CL / "skills", 5):
         if "SKILL.md" in fns:
             f = frontmatter(p / "SKILL.md")
-            nom = f.get("name") or p.name
+            name = f.get("name") or p.name
             src = "claude.ai (synced)" if "synced" in p.parts else "~/.claude/skills"
-            rows.append(dict(id=f"skill:{nom}", nom=nom, type="skill", statut="Active",
-                             source=src, desc=f.get("description", ""), contenu="", install=""))
+            rows.append(dict(id=f"skill:{name}", name=name, type="skill", status="Active",
+                             source=src, desc=f.get("description", ""), contents="", install=""))
     for c in (CL / "commands").glob("*.md"):
-        rows.append(dict(id=f"cmd:{c.stem}", nom=f"/{c.stem}", type="commande", statut="Active",
+        rows.append(dict(id=f"cmd:{c.stem}", name=f"/{c.stem}", type="commande", status="Active",
                          source="~/.claude/commands", desc=frontmatter(c).get("description", ""),
-                         contenu="", install=""))
+                         contents="", install=""))
 
     # 3. Known marketplaces: plugins available but not installed
     for mkt in sorted((CL / "plugins" / "marketplaces").glob("*")):
@@ -144,10 +147,10 @@ def build():
                 if key in installed:
                     continue
                 skills, cmds = plugin_skills(pdir)
-                rows.append(dict(id=f"plugin:{key}", nom=key, type="plugin",
-                                 statut="Available, not installed", source=f"marketplace {mkt.name}",
+                rows.append(dict(id=f"plugin:{key}", name=key, type="plugin",
+                                 status="Available, not installed", source=f"marketplace {mkt.name}",
                                  desc=pj.get("description", ""),
-                                 contenu=", ".join(skills + [f"/{c}" for c in cmds]),
+                                 contents=", ".join(skills + [f"/{c}" for c in cmds]),
                                  install=f"/plugin install {key}"))
         mj = load_json(mkt / ".claude-plugin" / "marketplace.json", {})
         for e in mj.get("plugins", []):
@@ -155,9 +158,9 @@ def build():
             key = f"{name}@{mkt.name}"
             if not name or name in seen or key in installed:
                 continue
-            rows.append(dict(id=f"plugin:{key}", nom=key, type="plugin",
-                             statut="Available, not installed", source=f"marketplace {mkt.name}",
-                             desc=e.get("description", ""), contenu="",
+            rows.append(dict(id=f"plugin:{key}", name=key, type="plugin",
+                             status="Available, not installed", source=f"marketplace {mkt.name}",
+                             desc=e.get("description", ""), contents="",
                              install=f"/plugin install {key}"))
 
     # 4. Cloned repos that contain skills / plugins
@@ -168,18 +171,18 @@ def build():
             repo = git_root(p) or p
             if "SKILL.md" in fns:
                 f = frontmatter(p / "SKILL.md")
-                nom = f.get("name") or p.name
-                propre = ".claude" in p.parts
-                rows.append(dict(id=f"clone:{repo}:{nom}", nom=nom, type="skill",
-                                 statut="Project-local" if propre else "Cloned, not installed", source=str(repo).replace(str(H), "~"),
-                                 desc=f.get("description", ""), contenu="",
-                                 install="" if propre else f"ln -s '{p}' ~/.claude/skills/{nom}"))
+                name = f.get("name") or p.name
+                project_local = ".claude" in p.parts
+                rows.append(dict(id=f"clone:{repo}:{name}", name=name, type="skill",
+                                 status="Project-local" if project_local else "Cloned, not installed", source=str(repo).replace(str(H), "~"),
+                                 desc=f.get("description", ""), contents="",
+                                 install="" if project_local else f"ln -s '{p}' ~/.claude/skills/{name}"))
             if p.name == ".claude-plugin" and "plugin.json" in fns:
                 pj = load_json(p / "plugin.json", {})
-                rows.append(dict(id=f"clone-plugin:{p.parent}", nom=pj.get("name", p.parent.name),
-                                 type="plugin", statut="Cloned, not installed",
+                rows.append(dict(id=f"clone-plugin:{p.parent}", name=pj.get("name", p.parent.name),
+                                 type="plugin", status="Cloned, not installed",
                                  source=str(p.parent).replace(str(H), "~"),
-                                 desc=pj.get("description", ""), contenu="",
+                                 desc=pj.get("description", ""), contents="",
                                  install=f"/plugin marketplace add {p.parent}"))
 
     uniq = {}
@@ -192,7 +195,7 @@ def build():
 
 def write(rows):
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    ordre = ["Active", "Installed, disabled", "Project-local", "Cloned, not installed", "Available, not installed"]
+    order = ["Active", "Installed, disabled", "Project-local", "Cloned, not installed", "Available, not installed"]
     now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
     hist = ""
     if CATALOGUE.exists():
@@ -200,26 +203,26 @@ def write(rows):
         if "## History" in old:
             hist = old[old.index("## History"):]
     out = [f"# My Claude resources\n\nGenerated {now} by inventory.py — {len(rows)} resources.\n"]
-    for st in ordre:
-        sel = sorted([r for r in rows if r["statut"] == st], key=lambda r: (r["source"], r["nom"].lower()))
+    for st in order:
+        sel = sorted([r for r in rows if r["status"] == st], key=lambda r: (r["source"], r["name"].lower()))
         if not sel:
             continue
         out.append(f"\n## {st} ({len(sel)})\n\n| Name | Type | Source | What it does | Contents | Enable |\n|---|---|---|---|---|---|")
         for r in sel:
-            out.append(f"| {r['nom']} | {r['type']} | {short(r['source'], 60)} | {short(r['desc'])} | "
-                       f"{short(r['contenu'], 120)} | {('`' + r['install'] + '`') if r['install'] else ''} |")
+            out.append(f"| {r['name']} | {r['type']} | {short(r['source'], 60)} | {short(r['desc'])} | "
+                       f"{short(r['contents'], 120)} | {('`' + r['install'] + '`') if r['install'] else ''} |")
     out.append("\n" + (hist or "## History\n\n<!-- YYYY-MM-DD | project | resource | useful? (yes/no/meh) | note -->\n"))
     CATALOGUE.write_text("\n".join(out))
     INDEX.write_text(json.dumps({"date": now, "ids": sorted(r["id"] for r in rows)}, indent=1))
 
 
-def mark(dossier):
-    projets = load_json(PROJETS, {})
+def mark(folder):
+    projects = load_json(PROJECTS, {})
     ids = load_json(INDEX, {}).get("ids", [])
-    projets[str(Path(dossier).resolve())] = {"date": datetime.date.today().isoformat(), "ids": ids}
+    projects[str(Path(folder).resolve())] = {"date": datetime.date.today().isoformat(), "ids": ids}
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    PROJETS.write_text(json.dumps(projets, indent=1))
-    print(f"Analysis recorded for {dossier}")
+    PROJECTS.write_text(json.dumps(projects, indent=1))
+    print(f"Analysis recorded for {folder}")
 
 
 if __name__ == "__main__":
@@ -232,6 +235,6 @@ if __name__ == "__main__":
     else:
         rows = build()
         from collections import Counter
-        c = Counter(r["statut"] for r in rows)
+        c = Counter(r["status"] for r in rows)
         print(f"Catalogue: {CATALOGUE}  ({len(rows)} resources: " +
               ", ".join(f"{k} {v}" for k, v in c.items()) + ")")
