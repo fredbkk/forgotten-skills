@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/skills/mes-ressources/check_projet.py\"",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/skills/forgotten-skills/session_check.py\"",
             "timeout": 60
           }
         ]

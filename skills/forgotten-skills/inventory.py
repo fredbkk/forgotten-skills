@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Inventory of your Claude Code skills / plugins / cloned repos -> ~/.claude/mes-ressources/catalogue.md
+"""Inventory of your Claude Code skills / plugins / cloned repos -> ~/.claude/forgotten-skills/catalogue.md
 
 Usage:
-  python3 inventaire.py                 # rebuild the catalogue
-  python3 inventaire.py --si-vieux      # rebuild only if older than 24 h
-  python3 inventaire.py --marquer DIR   # record that DIR has been analysed
+  python3 inventory.py                 # rebuild the catalogue
+  python3 inventory.py --if-stale      # rebuild only if older than 24 h
+  python3 inventory.py --mark DIR   # record that DIR has been analysed
 
-Extra folders to scan for cloned repos: ~/.claude/mes-ressources/config.json
+Extra folders to scan for cloned repos: ~/.claude/forgotten-skills/config.json
   {"clone_roots": ["~/Code", "/Volumes/Work/repos"]}
 """
 import json, os, re, sys, datetime
@@ -14,7 +14,10 @@ from pathlib import Path
 
 H = Path.home().resolve()
 CL = H / ".claude"
-OUT_DIR = CL / "mes-ressources"
+OUT_DIR = CL / "forgotten-skills"
+OLD_DIR = CL / "mes-ressources"  # name of the first version
+if OLD_DIR.is_dir() and not OUT_DIR.exists():
+    OLD_DIR.rename(OUT_DIR)
 CATALOGUE = OUT_DIR / "catalogue.md"
 INDEX = OUT_DIR / "index.json"
 PROJETS = OUT_DIR / "projets.json"
@@ -196,7 +199,7 @@ def write(rows):
         old = CATALOGUE.read_text()
         if "## History" in old:
             hist = old[old.index("## History"):]
-    out = [f"# My Claude resources\n\nGenerated {now} by inventaire.py — {len(rows)} resources.\n"]
+    out = [f"# My Claude resources\n\nGenerated {now} by inventory.py — {len(rows)} resources.\n"]
     for st in ordre:
         sel = sorted([r for r in rows if r["statut"] == st], key=lambda r: (r["source"], r["nom"].lower()))
         if not sel:
@@ -210,7 +213,7 @@ def write(rows):
     INDEX.write_text(json.dumps({"date": now, "ids": sorted(r["id"] for r in rows)}, indent=1))
 
 
-def marquer(dossier):
+def mark(dossier):
     projets = load_json(PROJETS, {})
     ids = load_json(INDEX, {}).get("ids", [])
     projets[str(Path(dossier).resolve())] = {"date": datetime.date.today().isoformat(), "ids": ids}
@@ -221,9 +224,9 @@ def marquer(dossier):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    if a[:1] == ["--marquer"]:
-        marquer(a[1] if len(a) > 1 else os.getcwd())
-    elif a[:1] == ["--si-vieux"] and CATALOGUE.exists() and \
+    if a[:1] == ["--mark"]:
+        mark(a[1] if len(a) > 1 else os.getcwd())
+    elif a[:1] == ["--if-stale"] and CATALOGUE.exists() and \
             (datetime.datetime.now().timestamp() - CATALOGUE.stat().st_mtime) < 86400:
         pass
     else:

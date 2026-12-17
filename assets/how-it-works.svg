@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="340" viewBox="0 0 1280 340">
+  <defs>
+    <linearGradient id="amber" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffc861"/>
+      <stop offset="1" stop-color="#f08c1a"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10z" fill="#4a5260"/>
+    </marker>
+    <style>
+      .sans{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif}
+    </style>
+  </defs>
+  <rect width="1280" height="340" rx="24" fill="#0f131a"/>
+  <rect x="0.5" y="0.5" width="1279" height="339" rx="24" fill="none" stroke="#262c36"/>
+
+  <!-- step 1 -->
+  <g transform="translate(56,48)">
+    <rect width="340" height="244" rx="18" fill="#151a22" stroke="#2a303a"/>
+    <circle cx="40" cy="42" r="18" fill="url(#amber)"/>
+    <text x="40" y="49" text-anchor="middle" class="sans" font-size="18" font-weight="800" fill="#1b1710">1</text>
+    <!-- box icon -->
+    <g transform="translate(268,22)" fill="none" stroke="#f5a524" stroke-width="2.5" stroke-linejoin="round">
+      <path d="M4 14 L24 4 L44 14 L24 24 Z"/><path d="M4 14 V36 L24 46 V24"/><path d="M44 14 V36 L24 46"/>
+    </g>
+    <text x="28" y="112" class="sans" font-size="26" font-weight="700" fill="#e8edf4">Inventory</text>
+    <text x="28" y="148" class="sans" font-size="16" fill="#8d96a3">Finds everything you own:</text>
+    <text x="28" y="174" class="sans" font-size="16" fill="#8d96a3">skills, plugins (even disabled),</text>
+    <text x="28" y="200" class="sans" font-size="16" fill="#8d96a3">marketplaces, and repos you</text>
+    <text x="28" y="226" class="sans" font-size="16" fill="#8d96a3">cloned but never installed.</text>
+  </g>
+  <path d="M404 170 H462" stroke="#4a5260" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- step 2 -->
+  <g transform="translate(470,48)">
+    <rect width="340" height="244" rx="18" fill="#151a22" stroke="#2a303a"/>
+    <circle cx="40" cy="42" r="18" fill="url(#amber)"/>
+    <text x="40" y="49" text-anchor="middle" class="sans" font-size="18" font-weight="800" fill="#1b1710">2</text>
+    <g transform="translate(270,20)" fill="none" stroke="#f5a524" stroke-width="2.5" stroke-linecap="round">
+      <circle cx="18" cy="18" r="14"/><path d="M29 29 L42 42"/>
+    </g>
+    <text x="28" y="112" class="sans" font-size="26" font-weight="700" fill="#e8edf4">Understand</text>
+    <text x="28" y="148" class="sans" font-size="16" fill="#8d96a3">Reads your pitch for a new</text>
+    <text x="28" y="174" class="sans" font-size="16" fill="#8d96a3">idea — or the README, stack</text>
+    <text x="28" y="200" class="sans" font-size="16" fill="#8d96a3">and git history of an existing</text>
+    <text x="28" y="226" class="sans" font-size="16" fill="#8d96a3">project.</text>
+  </g>
+  <path d="M818 170 H876" stroke="#4a5260" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- step 3 -->
+  <g transform="translate(884,48)">
+    <rect width="340" height="244" rx="18" fill="#1b1710" stroke="url(#amber)" stroke-width="2"/>
+    <circle cx="40" cy="42" r="18" fill="url(#amber)"/>
+    <text x="40" y="49" text-anchor="middle" class="sans" font-size="18" font-weight="800" fill="#1b1710">3</text>
+    <g transform="translate(272,18)" fill="#ffc861">
+      <path d="M22 0 l6 16 l16 6 l-16 6 l-6 16 l-6 -16 l-16 -6 l16 -6z"/>
+    </g>
+    <text x="28" y="112" class="sans" font-size="26" font-weight="700" fill="#ffd28a">Recommend</text>
+    <text x="28" y="148" class="sans" font-size="16" fill="#c9b48e">Up to 5 picks, each with a</text>
+    <text x="28" y="174" class="sans" font-size="16" fill="#c9b48e">concrete reason and the</text>
+    <text x="28" y="200" class="sans" font-size="16" fill="#c9b48e">command to enable it. Nothing</text>
+    <text x="28" y="226" class="sans" font-size="16" fill="#c9b48e">runs without your OK.</text>
+  </g>
+</svg>

@@ -1,9 +1,9 @@
 ---
-name: mes-ressources
-description: Recommends the skills, plugins and cloned repos the user already owns that would help the current project. Run it automatically when the user pitches a new project, opens a project never analysed, comes back to an old one, when a [mes-ressources] message appears at session start, or when they ask "what tools do I have for this?".
+name: forgotten-skills
+description: Recommends the skills, plugins and cloned repos the user already owns that would help the current project. Run it automatically when the user pitches a new project, opens a project never analysed, comes back to an old one, when a [forgotten-skills] message appears at session start, or when they ask "what tools do I have for this?".
 ---
 
-# mes-ressources — your forgotten skills & plugins, at the right moment
+# forgotten-skills — the skills & plugins you already own, at the right moment
 
 People install GitHub repos to get skills and plugins, then forget what they have. This skill reminds them, project by project, without them having to remember.
 
@@ -20,9 +20,9 @@ People install GitHub repos to get skills and plugins, then forget what they hav
 ## Step 1 — Load the catalogue
 
 ```bash
-python3 "<base directory of this skill>/inventaire.py" --si-vieux
+python3 "<base directory of this skill>/inventory.py" --if-stale
 ```
-(`inventaire.py` sits next to this SKILL.md.) It rebuilds `~/.claude/mes-ressources/catalogue.md` when it is older than 24 h. Sections, by status:
+(`inventory.py` sits next to this SKILL.md.) It rebuilds `~/.claude/forgotten-skills/catalogue.md` when it is older than 24 h. Sections, by status:
 - **Active** — usable now.
 - **Installed, disabled** — `/plugin enable …`.
 - **Project-local** — a skill inside another project's `.claude/`; can be copied.
@@ -34,7 +34,7 @@ Read the Active, Installed disabled, Project-local and Cloned sections in full. 
 ## Step 2 — Project profile
 
 - **PITCH**: extract product type, key features, likely stack, target users, hosting, monetisation.
-- **ANALYSIS / RETURN**: read `README.md`, `PLAN.md`, `CLAUDE.md`, stack files (`package.json`, `requirements.txt`, `pyproject.toml`, `Dockerfile`, `.github/workflows/`), `git log --oneline -20`, `git status`. In RETURN mode focus on what changed since the date stored in `~/.claude/mes-ressources/projets.json`.
+- **ANALYSIS / RETURN**: read `README.md`, `PLAN.md`, `CLAUDE.md`, stack files (`package.json`, `requirements.txt`, `pyproject.toml`, `Dockerfile`, `.github/workflows/`), `git log --oneline -20`, `git status`. In RETURN mode focus on what changed since the date stored in `~/.claude/forgotten-skills/projets.json`.
 
 Summarise in ≤ 5 lines: type, stack, phase, current task, visible gaps (no tests, no docs, secrets in clear, no CI, manual deploys…).
 
@@ -58,7 +58,11 @@ Typical matches (only if present in the catalogue or session):
 
 ## Step 4 — Report
 
+Start with the inventory headline (counts by status from the catalogue header and sections): it is often a surprise to the user and the reason the tool exists.
+
 ```
+🧰 You own <N> resources — <X> are sitting unused (<C> cloned but never installed, <D> installed but disabled).
+
 📦 Useful resources for <project> (<PITCH|ANALYSIS|RETURN> mode)
 1. <name> [Active|Disabled|Cloned|Available]
    why: <concrete evidence>
@@ -77,10 +81,10 @@ Rules:
 
 1. Record the analysis (otherwise the hook will ask again):
    ```bash
-   python3 "<folder of this skill>/inventaire.py" --marquer "$(pwd)"
+   python3 "<folder of this skill>/inventory.py" --mark "$(pwd)"
    ```
    In PITCH mode, do it as soon as the project folder exists.
 2. Add a `## Recommended resources` section to `PLAN.md` (or the README if there is no PLAN.md) with the resources kept.
-3. After use, append a line to the History section of `~/.claude/mes-ressources/catalogue.md`:
+3. After use, append a line to the History section of `~/.claude/forgotten-skills/catalogue.md`:
    `YYYY-MM-DD | project | resource | useful? (yes/no/meh) | note`
    Next time, rank resources marked "yes" higher and "no" lower.

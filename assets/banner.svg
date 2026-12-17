@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#11151d"/>
+      <stop offset="1" stop-color="#0b0e13"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f5a524" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#f5a524" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffc861"/>
+      <stop offset="1" stop-color="#f08c1a"/>
+    </linearGradient>
+    <style>
+      .sans{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif}
+      .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace}
+    </style>
+  </defs>
+  <rect width="1280" height="420" rx="24" fill="url(#bg)"/>
+  <rect x="0.5" y="0.5" width="1279" height="419" rx="24" fill="none" stroke="#262c36"/>
+
+  <!-- text -->
+  <text x="72" y="150" class="sans" font-size="64" font-weight="800" fill="#e8edf4" letter-spacing="-1.5">forgotten<tspan fill="url(#amber)">-skills</tspan></text>
+  <text x="74" y="206" class="sans" font-size="28" font-weight="600" fill="#e8edf4">You installed them. Then forgot them.</text>
+  <text x="74" y="244" class="sans" font-size="28" font-weight="600" fill="#f5a524">Claude won't.</text>
+  <text x="74" y="300" class="sans" font-size="19" fill="#8d96a3">Automatic, per-project recommendations from the skills,</text>
+  <text x="74" y="327" class="sans" font-size="19" fill="#8d96a3">plugins and repos you already own — for Claude Code.</text>
+  <g class="mono" font-size="15">
+    <rect x="72" y="352" width="132" height="32" rx="16" fill="#1a1f28" stroke="#2b323d"/>
+    <text x="138" y="373" text-anchor="middle" fill="#b6bfcb">Claude Code</text>
+    <rect x="214" y="352" width="104" height="32" rx="16" fill="#1a1f28" stroke="#2b323d"/>
+    <text x="266" y="373" text-anchor="middle" fill="#b6bfcb">plugin</text>
+    <rect x="328" y="352" width="160" height="32" rx="16" fill="#1a1f28" stroke="#2b323d"/>
+    <text x="408" y="373" text-anchor="middle" fill="#b6bfcb">100% local</text>
+  </g>
+
+  <!-- illustration: dusty cards + one rediscovered -->
+  <g transform="translate(760,52)">
+    <!-- dusty stack -->
+    <g opacity="0.55">
+      <rect x="40" y="10" width="380" height="64" rx="12" fill="#161a21" stroke="#2a303a" stroke-dasharray="5 5"/>
+      <rect x="62" y="34" width="120" height="10" rx="5" fill="#2c333e"/><rect x="62" y="52" width="210" height="8" rx="4" fill="#232933"/>
+      <rect x="20" y="86" width="380" height="64" rx="12" fill="#161a21" stroke="#2a303a" stroke-dasharray="5 5"/>
+      <rect x="42" y="110" width="150" height="10" rx="5" fill="#2c333e"/><rect x="42" y="128" width="180" height="8" rx="4" fill="#232933"/>
+      <rect x="40" y="244" width="380" height="64" rx="12" fill="#161a21" stroke="#2a303a" stroke-dasharray="5 5"/>
+      <rect x="62" y="268" width="100" height="10" rx="5" fill="#2c333e"/><rect x="62" y="286" width="230" height="8" rx="4" fill="#232933"/>
+    </g>
+    <!-- dust -->
+    <g fill="#3a414c">
+      <circle cx="408" cy="30" r="2"/><circle cx="390" cy="62" r="1.5"/><circle cx="30" cy="100" r="2"/>
+      <circle cx="372" cy="128" r="1.5"/><circle cx="54" cy="290" r="2"/><circle cx="400" cy="270" r="1.5"/>
+    </g>
+    <!-- glow + highlighted card -->
+    <ellipse cx="230" cy="196" rx="260" ry="90" fill="url(#glow)"/>
+    <g transform="translate(0,160)">
+      <rect x="0" y="0" width="460" height="74" rx="14" fill="#1b1710" stroke="url(#amber)" stroke-width="2"/>
+      <circle cx="38" cy="37" r="16" fill="url(#amber)"/>
+      <path d="M31 37 l5 5 l10 -11" fill="none" stroke="#1b1710" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="68" y="32" class="mono" font-size="18" font-weight="700" fill="#ffd28a">frontend-design</text>
+      <text x="68" y="56" class="sans" font-size="15" fill="#c9b48e">installed 3 months ago · perfect for this project</text>
+    </g>
+    <!-- sparkles -->
+    <g fill="#ffc861">
+      <path d="M470 142 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4z"/>
+      <path d="M440 250 l2.5 6 l6 2.5 l-6 2.5 l-2.5 6 l-2.5 -6 l-6 -2.5 l6 -2.5z" opacity="0.8"/>
+    </g>
+  </g>
+</svg>
